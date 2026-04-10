@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haven — Sage knows your child</title>
+<meta name="description" content="An AI companion for parents of neurodivergent kids. Pre-loaded with your child's context. Help exactly when you need it.">
+<meta property="og:title" content="Haven — Sage knows your child">
+<meta property="og:description" content="An AI companion for parents of neurodivergent kids. Pre-loaded with your child's context.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meethaven.com">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_sQg26DHE3bMaV4e2FVzYje2G8Qdh8dm7w4vM799mSePs', { api_host: 'https://eu.posthog.com' });
+</script>
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ivory: #FFF8F0;
+    --cream: #FDF6EC;
+    --amber: #E8A838;
+    --amber-light: #F5C563;
+    --amber-glow: #F5C56330;
+    --amber-dark: #C4872A;
+    --sage-green: #7BAE7F;
+    --sage-light: #A8CFA9;
+    --text-primary: #2D2A26;
+    --text-secondary: #6B6560;
+    --text-muted: #9B958E;
+    --warm-shadow: rgba(45, 42, 38, 0.08);
+    --warm-shadow-lg: rgba(45, 42, 38, 0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ==================== GRAIN TEXTURE ==================== */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ==================== NAV ==================== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(255, 248, 240, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(45, 42, 38, 0.04);
+  }
+
+  .nav-logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-logo .logo-dot {
+    width: 10px; height: 10px;
+    background: var(--amber);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .nav-cta {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 10px 24px;
+    background: var(--text-primary);
+    color: var(--ivory);
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .nav-cta:hover {
+    background: var(--amber-dark);
+    transform: translateY(-1px);
+  }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 32px 80px;
+    position: relative;
+  }
+
+  .hero-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .hero-bg-orb.orb-1 {
+    width: 500px; height: 500px;
+    background: var(--amber-glow);
+    top: 10%; right: 10%;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero-bg-orb.orb-2 {
+    width: 350px; height: 350px;
+    background: rgba(123, 174, 127, 0.15);
+    bottom: 20%; left: 5%;
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -30px); }
+  }
+
+  .hero-content {
+    max-width: 720px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: rgba(232, 168, 56, 0.12);
+    border: 1px solid rgba(232, 168, 56, 0.2);
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--amber-dark);
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-badge .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--amber);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease 0.15s forwards;
+    opacity: 0;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--amber-dark);
+    position: relative;
+  }
+
+  h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 8px;
+    background: var(--amber-glow);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .hero-sub {
+    font-family: 'Lora', serif;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 540px;
+    margin: 0 auto 48px;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== SAGE MASCOT (CSS) ==================== */
+  .sage-mascot {
+    width: 120px; height: 120px;
+    margin: 0 auto 40px;
+    position: relative;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+    opacity: 0;
+  }
+
+  .sage-body {
+    width: 100px; height: 95px;
+    background: linear-gradient(145deg, var(--amber-light), var(--amber));
+    border-radius: 50px 50px 45px 45px;
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 8px 32px rgba(232, 168, 56, 0.3);
+  }
+
+  .sage-ear {
+    width: 28px; height: 28px;
+    background: var(--amber);
+    border-radius: 50%;
+    position: absolute;
+    top: 4px;
+  }
+  .sage-ear.left { left: 6px; }
+  .sage-ear.right { right: 6px; }
+
+  .sage-ear-inner {
+    width: 16px; height: 16px;
+    background: var(--amber-dark);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.4;
+  }
+
+  .sage-eye {
+    width: 10px; height: 12px;
+    background: var(--text-primary);
+    border-radius: 50%;
+    position: absolute;
+    top: 35px;
+  }
+  .sage-eye.left { left: 30px; }
+  .sage-eye.right { right: 30px; }
+
+  .sage-eye-shine {
+    width: 4px; height: 4px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px; right: 1px;
+  }
+
+  .sage-nose {
+    width: 12px; height: 8px;
+    background: var(--amber-dark);
+    border-radius: 50%;
+    position: absolute;
+    top: 50px;
+    left: 50%; transform: translateX(-50%);
+    opacity: 0.6;
+  }
+
+  .sage-mouth {
+    width: 24px; height: 12px;
+    border: 2.5px solid var(--amber-dark);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    position: absolute;
+    top: 57px;
+    left: 50%; transform: translateX(-50%);
+    opacity: 0.4;
+  }
+
+  .sage-cheek {
+    width: 16px; height: 10px;
+    background: rgba(196, 135, 42, 0.25);
+    border-radius: 50%;
+    position: absolute;
+    top: 50px;
+  }
+  .sage-cheek.left { left: 14px; }
+  .sage-cheek.right { right: 14px; }
+
+  .sage-glow {
+    position: absolute;
+    width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(245, 197, 99, 0.25) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  }
+
+  /* ==================== EMAIL FORM ==================== */
+  .hero-form {
+    display: flex;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+    animation: fadeUp 0.8s ease 0.45s forwards;
+    opacity: 0;
+  }
+
+  .hero-form input[type="email"] {
+    flex: 1;
+    padding: 16px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    border: 2px solid rgba(45, 42, 38, 0.1);
+    border-radius: 14px;
+    background: white;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .hero-form input[type="email"]:focus {
+    border-color: var(--amber);
+  }
+
+  .hero-form input[type="email"]::placeholder {
+    color: var(--text-muted);
+  }
+
+  .hero-form button {
+    padding: 16px 28px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    background: var(--text-primary);
+    color: var(--ivory);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+  }
+
+  .hero-form button:hover {
+    background: var(--amber-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(196, 135, 42, 0.3);
+  }
+
+  .hero-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 14px;
+    animation: fadeUp 0.8s ease 0.55s forwards;
+    opacity: 0;
+  }
+
+  /* ==================== SECTION SHARED ==================== */
+  section {
+    padding: 100px 32px;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-dark);
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .section-sub {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  /* ==================== PAIN POINTS ==================== */
+  .pain {
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pain-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .pain-card {
+    background: white;
+    padding: 36px 28px;
+    border-radius: 20px;
+    border: 1px solid rgba(45, 42, 38, 0.05);
+    box-shadow: 0 2px 12px var(--warm-shadow);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .pain-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .pain-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px var(--warm-shadow-lg);
+  }
+
+  .pain-time {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+
+  .pain-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .pain-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ==================== SOLUTION ==================== */
+  .solution {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .solution-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .solution-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .solution-card {
+    padding: 32px 0;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .solution-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .solution-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .solution-icon.amber { background: rgba(232, 168, 56, 0.12); }
+  .solution-icon.green { background: rgba(123, 174, 127, 0.15); }
+  .solution-icon.warm { background: rgba(196, 135, 42, 0.1); }
+
+  .solution-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .solution-card p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  /* ==================== HOW IT WORKS ==================== */
+  .how {
+    background: var(--cream);
+  }
+
+  .how-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .how-steps {
+    margin-top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .how-step {
+    display: flex;
+    gap: 28px;
+    padding: 32px 0;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .how-step.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .how-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 80px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--amber-light), transparent);
+  }
+
+  .step-num {
+    width: 48px; height: 48px;
+    min-width: 48px;
+    background: var(--text-primary);
+    color: var(--ivory);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .step-text h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .step-text p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ==================== BOTTOM CTA ==================== */
+  .bottom-cta {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 100px 32px 120px;
+  }
+
+  .bottom-cta h2 {
+    margin-bottom: 16px;
+  }
+
+  .bottom-cta .section-sub {
+    margin: 0 auto 40px;
+  }
+
+  .bottom-form {
+    display: flex;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .bottom-form input[type="email"] {
+    flex: 1;
+    padding: 16px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    border: 2px solid rgba(45, 42, 38, 0.1);
+    border-radius: 14px;
+    background: white;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .bottom-form input[type="email"]:focus {
+    border-color: var(--amber);
+  }
+
+  .bottom-form button {
+    padding: 16px 28px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    background: var(--text-primary);
+    color: var(--ivory);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+  }
+
+  .bottom-form button:hover {
+    background: var(--amber-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(196, 135, 42, 0.3);
+  }
+
+  /* ==================== SUCCESS STATE ==================== */
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 24px;
+    background: rgba(123, 174, 127, 0.1);
+    border: 1px solid rgba(123, 174, 127, 0.2);
+    border-radius: 16px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .form-success.show { display: block; }
+
+  .form-success h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: var(--sage-green);
+  }
+
+  .form-success p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  /* ==================== FOOTER ==================== */
+  footer {
+    padding: 40px 32px;
+    text-align: center;
+    border-top: 1px solid rgba(45, 42, 38, 0.06);
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ==================== MOBILE ==================== */
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    .hero { padding: 120px 24px 60px; }
+    section { padding: 72px 24px; }
+
+    .hero-form, .bottom-form {
+      flex-direction: column;
+    }
+
+    .hero-form button, .bottom-form button {
+      width: 100%;
+    }
+
+    .pain-grid { grid-template-columns: 1fr; }
+
+    .how-step { gap: 20px; }
+
+    .bottom-cta { padding: 72px 24px 100px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="logo-dot"></span> Haven
+  </div>
+  <a href="#signup" class="nav-cta">Get early access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-orb orb-1"></div>
+  <div class="hero-bg-orb orb-2"></div>
+
+  <div class="hero-content">
+    <!-- SAGE MASCOT -->
+    <div class="sage-mascot">
+      <div class="sage-glow"></div>
+      <div class="sage-body">
+        <div class="sage-ear left"><div class="sage-ear-inner"></div></div>
+        <div class="sage-ear right"><div class="sage-ear-inner"></div></div>
+        <div class="sage-eye left"><div class="sage-eye-shine"></div></div>
+        <div class="sage-eye right"><div class="sage-eye-shine"></div></div>
+        <div class="sage-nose"></div>
+        <div class="sage-mouth"></div>
+        <div class="sage-cheek left"></div>
+        <div class="sage-cheek right"></div>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <span class="badge-dot"></span> Coming soon — join the waitlist
+    </div>
+
+    <h1>Sage already <em>knows</em> your child.<br>No explaining needed.</h1>
+
+    <p class="hero-sub">
+      An AI companion for parents of neurodivergent kids. Pre-loaded with your child's context — triggers, strengths, routines. Help exactly when you need it.
+    </p>
+
+    <div class="hero-form" id="hero-form">
+      <input type="email" id="hero-email" placeholder="you@email.com" required>
+      <button type="button" onclick="submitEmail('hero')">Join waitlist →</button>
+    </div>
+    <div class="form-success" id="hero-success">
+      <h3>You're in! 💛</h3>
+      <p>We'll let you know when Sage is ready. You're not alone in this.</p>
+    </div>
+    <p class="hero-note">Free to join · No spam · Unsubscribe anytime</p>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="pain-inner">
+    <p class="section-label">Sound familiar?</p>
+    <h2>You're not Googling at 10 PM<br>because you want to.</h2>
+    <p class="section-sub">Parenting a neurodivergent child means facing moments where generic advice doesn't cut it.</p>
+
+    <div class="pain-grid">
+      <div class="pain-card" data-delay="0">
+        <p class="pain-time">10:47 PM</p>
+        <h3>Your child won't sleep. Again.</h3>
+        <p>You've tried every routine. You're exhausted. Google gives you the same 5 tips that don't work for your kid.</p>
+      </div>
+      <div class="pain-card" data-delay="100">
+        <p class="pain-time">Sunday dinner</p>
+        <h3>Relatives question your parenting.</h3>
+        <p>They don't see the meltdowns, the sensory battles, the invisible load. You just need someone who gets it.</p>
+      </div>
+      <div class="pain-card" data-delay="200">
+        <p class="pain-time">Right now</p>
+        <h3>The therapist is 4 weeks away.</h3>
+        <p>But the crisis is today. You need someone who understands your child's profile and can help you think clearly. Now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="solution-inner">
+    <p class="section-label">Meet Sage</p>
+    <h2>An AI companion that already<br>understands your family.</h2>
+    <p class="section-sub">Sage isn't another chatbot. It's pre-loaded with your child's unique context — so help starts instantly.</p>
+
+    <div class="solution-grid">
+      <div class="solution-card" data-delay="0">
+        <div class="solution-icon amber">🧒</div>
+        <h3>Sage knows your child</h3>
+        <p>Diagnoses, triggers, sensory needs, strengths, daily routines — all pre-loaded. No repeating yourself ever again.</p>
+      </div>
+      <div class="solution-card" data-delay="100">
+        <div class="solution-icon green">⚡</div>
+        <h3>Answers in seconds</h3>
+        <p>No searching, no hold music, no 40-minute wait. Context-aware help the moment you need it.</p>
+      </div>
+      <div class="solution-card" data-delay="200">
+        <div class="solution-icon warm">💛</div>
+        <h3>Zero judgment</h3>
+        <p>Sage won't say "have you tried a routine?" It understands your situation and meets you where you are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="how-inner">
+    <p class="section-label">How it works</p>
+    <h2>Set up once. Get help forever.</h2>
+    <p class="section-sub">Three minutes of setup saves you hours of explaining — every single time.</p>
+
+    <div class="how-steps">
+      <div class="how-step" data-delay="0">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h3>Tell Sage about your child</h3>
+          <p>Fill in a simple profile: diagnoses, triggers, what calms them, daily routines, what's working and what isn't.</p>
+        </div>
+      </div>
+      <div class="how-step" data-delay="150">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h3>Ask anything, anytime</h3>
+          <p>"He won't stop hitting his sister." "She's refusing to eat again." "How do I explain the diagnosis to school?" Sage gets it instantly.</p>
+        </div>
+      </div>
+      <div class="how-step" data-delay="300">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h3>Get a plan — not a lecture</h3>
+          <p>Practical, specific steps based on your child's profile. Not generic parenting advice. Real help for your real situation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta" id="signup">
+  <p class="section-label">Early access</p>
+  <h2>Be first to meet Sage.</h2>
+  <p class="section-sub">Join the waitlist and we'll let you know the moment Haven is ready. No spam, ever.</p>
+
+  <div class="bottom-form" id="bottom-form">
+    <input type="email" id="bottom-email" placeholder="you@email.com" required>
+    <button type="button" onclick="submitEmail('bottom')">Join waitlist →</button>
+  </div>
+  <div class="form-success" id="bottom-success">
+    <h3>You're in! 💛</h3>
+    <p>We'll let you know when Sage is ready. You're not alone in this.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Haven · Built with care for families like yours</p>
+</footer>
+
+<script>
+  // =============================================
+  // SCROLL ANIMATIONS
+  // =============================================
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+          entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.pain-card, .solution-card, .how-step').forEach(el => {
+    observer.observe(el);
+  });
+
+  // =============================================
+  // SCROLL DEPTH TRACKING
+  // =============================================
+  let tracked50 = false, tracked100 = false;
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY + window.innerHeight) / document.body.scrollHeight * 100;
+    if (pct > 50 && !tracked50) {
+      tracked50 = true;
+      if (window.posthog) posthog.capture('scroll_50');
+    }
+    if (pct > 95 && !tracked100) {
+      tracked100 = true;
+      if (window.posthog) posthog.capture('scroll_100');
+    }
+  });
+
+  // =============================================
+  // EMAIL SUBMISSION
+  // =============================================
+  function submitEmail(location) {
+    const input = document.getElementById(location + '-email');
+    const email = input.value.trim();
+
+    if (!email || !email.includes('@')) {
+      input.style.borderColor = '#e74c3c';
+      setTimeout(() => input.style.borderColor = '', 2000);
+      return;
+    }
+
+    // Track with PostHog
+    if (window.posthog) {
+      posthog.capture('email_submitted', {
+        email: email,
+        location: location
+      });
+    }
+
+    // =============================================
+    // EMAIL STORAGE: Uncomment ONE of these options
+    // =============================================
+
+    // Formspree — send email to collection
+    fetch('https://formspree.io/f/xkoplevl', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    });
+
+    // Show success state
+    document.getElementById(location + '-form').style.display = 'none';
+    document.getElementById(location + '-success').classList.add('show');
+
+    // Also hide hero note if hero form
+    if (location === 'hero') {
+      document.querySelector('.hero-note').style.display = 'none';
+    }
+  }
+
+  // =============================================
+  // NAV CTA TRACKING
+  // =============================================
+  document.querySelector('.nav-cta').addEventListener('click', () => {
+    if (window.posthog) posthog.capture('cta_clicked', { location: 'nav' });
+  });
+</script>
+
+</body>
+</html>
